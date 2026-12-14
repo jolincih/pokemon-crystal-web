@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pokémon Crystal [T+Chi] · 网页版 + 金手指</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+  <div id="app">
+
+    <header id="topbar">
+      <div class="brand">
+        <span class="brand__title">Pokémon Crystal <em>[T+Chi] V1.2</em></span>
+        <span class="brand__sub">CatchAny · jsGBC 网页版</span>
+      </div>
+      <div class="topbar__actions">
+        <button id="btn-sound" class="tbtn" title="声音开关">🔊</button>
+        <button id="btn-speed" class="tbtn" title="仿真速度">▶ ×1</button>
+        <span class="tsep"></span>
+        <button id="btn-save" class="tbtn" title="下载 .sav 存档">💾 存档</button>
+        <button id="btn-load-save" class="tbtn" title="上传 .sav 存档">📂 载入</button>
+        <button id="btn-reset" class="tbtn" title="重置为内嵌初始存档">🔄 重置</button>
+        <button id="btn-rom" class="tbtn" title="载入其他 .gbc/.gb ROM">🎴 ROM</button>
+        <input type="file" id="input-save" accept=".sav" hidden />
+        <input type="file" id="input-rom" accept=".gbc,.gb" hidden />
+      </div>
+    </header>
+
+    <main id="layout">
+
+      <section id="stage">
+        <div id="chassis">
+          <div id="screen-wrap">
+            <canvas id="lcd" width="160" height="144"></canvas>
+            <div id="screen-overlay">
+              <h1>Pokémon Crystal</h1>
+              <p>正在启动卡带…</p>
+            </div>
+          </div>
+
+          <div id="controls">
+            <div id="dpad">
+              <button class="dbtn" data-btn="Up" style="grid-area:u">▲</button>
+              <button class="dbtn" data-btn="Left" style="grid-area:l">◀</button>
+              <div class="dcenter" style="grid-area:c"></div>
+              <button class="dbtn" data-btn="Right" style="grid-area:r">▶</button>
+              <button class="dbtn" data-btn="Down" style="grid-area:d">▼</button>
+            </div>
+            <div id="ab-group">
+              <button class="abtn abtn--b" data-btn="B">B</button>
+              <button class="abtn abtn--a" data-btn="A">A</button>
+            </div>
+          </div>
+
+          <div id="pill-group">
+            <button class="pbtn" data-btn="Select">SELECT</button>
+            <button class="pbtn" data-btn="Start">START</button>
+          </div>
+
+          <div id="chassis-foot">
+            <span class="led"></span>
+            <span class="chassis-label">POWER</span>
+          </div>
+        </div>
+
+        <p id="kbd-hint">
+          键盘：方向键 / WASD 移动 · <b>Z</b>/<b>L</b>/<b>V</b> = A · <b>X</b>/<b>K</b> = B ·
+          <b>Enter</b> = Start · <b>Shift</b> = Select
+        </p>
+      </section>
+
+      <aside id="cheat-panel">
+        <div class="panel-header">
+          <h2>金手指 <span class="panel-header__sub">实时开关</span></h2>
+          <div class="panel-header__row">
+            <input id="cheat-search" type="search" placeholder="搜索金手指 / 代码…" />
+            <button id="btn-all-on" class="tbtn tbtn--sm" title="启用全部">全开</button>
+            <button id="btn-all-off" class="tbtn tbtn--sm" title="停用全部">全关</button>
+          </div>
+        </div>
+        <div id="cheat-list"></div>
+
+        <div id="mem-tools">
+          <div class="mem-title">内存查看 / 修改</div>
+          <div class="mem-row">
+            <input id="mem-addr" type="text" placeholder="地址 (hex)" spellcheck="false" />
+            <input id="mem-val" type="text" placeholder="值 (hex)" spellcheck="false" />
+            <button id="mem-read" class="tbtn tbtn--sm">读取</button>
+            <button id="mem-write" class="tbtn tbtn--sm">写入</button>
+          </div>
+          <div id="mem-out"></div>
+        </div>
+      </aside>
+
+    </main>
+  </div>
+
+  <script src="./bootlog.js"></script>
+  <script src="./jsgbc-core.js"></script>
+  <script src="./rom-data.js"></script>
+  <script src="./cheats.js"></script>
+  <script src="./app.js"></script>
+</body>
+
+</html>
